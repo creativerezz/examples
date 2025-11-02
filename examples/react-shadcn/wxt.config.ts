@@ -7,4 +7,8 @@ export default defineConfig({
   vite: () => ({
     plugins: [tailwindcss()],
   }),
+  manifest: {
+    permissions: ["activeTab", "tabs", "downloads", "storage", "notifications"],
+    host_permissions: ["<all_urls>"],
+  },
 });

@@ -114,7 +114,34 @@
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    /* Fix blurry rendering on high DPI displays */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
     @apply bg-background text-foreground;
+
+    /* Remove default margins */
+    margin: 0;
+    padding: 0;
+
+    /* Fix popup blur on retina displays */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Prevent subpixel rendering issues */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  /* Better image rendering for screenshots */
+  img {
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 }
